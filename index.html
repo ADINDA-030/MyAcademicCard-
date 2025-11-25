@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyAcademicCard - Kartu Digital Mahasiswa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9Tpc8L5U4x46z7g5+J7k7A4+qT7r2Q/7W1A+w+aF1L2K5p+o0A4" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7y8kRmsP+lK5Uv8QzH8H3G03sA6T9p0r2/2G2B0d4I/7q5hW+uJpXn0+J5O+iQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Gaya Kustom Minimalis Modern */
+        :root {
+            --primary-color: #0d6efd; /* Bootstrap Blue */
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            padding-top: 20px;
+        }
+
+        /* Gaya Kartu Digital */
+        #academicCard {
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(135deg, var(--primary-color) 0%, #17a2b8 100%);
+            color: white;
+            padding: 25px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        
+        .profile-img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid white;
+            cursor: pointer; /* Menandakan interaksi */
+            transition: transform 0.2s;
+        }
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-bottom: 0;
+            line-height: 1;
+        }
+        .info-value {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-top: 2px;
+        }
+
+        /* Gaya Tombol Navigasi Cepat (Fixed Bottom Bar) */
+        #quick-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            border-top: 1px solid #dee2e6;
+            padding: 8px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+        .nav-btn {
+            font-size: 0.7rem;
+            color: #6c757d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 5px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .nav-btn:hover {
+            color: var(--primary-color);
+        }
+        .nav-icon {
+            font-size: 1.3rem;
+            margin-bottom: 3px;
+        }
+
+        /* Padding bawah untuk mengatasi fixed quick-nav */
+        .container-content {
+            padding-bottom: 80px; 
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container container-content">
+        <header class="text-center mb-4">
+            <h1 class="h4 fw-bold text-primary"><i class="fas fa-id-badge me-2"></i>MyAcademicCard</h1>
+        </header>
+
+        <div id="academicCard" class="mb-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <h2 class="h6 text-white mb-1">Kartu Identitas Mahasiswa Digital</h2>
+                    <p class="small text-white opacity-75">Kampus Digital Indonesia</p>
+                </div>
+                <button id="editProfileBtn" class="btn btn-sm btn-light py-0 px-2"><i class="fas fa-user-edit me-1"></i> Edit</button>
+            </div>
+            
+            <hr class="text-white opacity-50 my-2">
+
+            <div class="d-flex align-items-center mb-3">
+                <input type="file" id="profileImageUpload" accept="image/*" style="display: none;">
+                <img id="profileImage" src="https://via.placeholder.com/90/0d6efd/FFFFFF?text=AR" class="profile-img me-3" alt="Foto Profil Mahasiswa">
+                
+                <div>
+                    <p class="info-label text-white">NAMA MAHASISWA</p>
+                    <h3 id="displayNama" class="h5 info-value text-white text-uppercase">ADINDA RAHMA AZZAHRA</h3>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <p class="info-label text-white">NIM</p>
+                    <p id="displayNIM" class="info-value text-white">1234567890</p>
+                </div>
+                <div class="col-6">
+                    <p class="info-label text-white">SEMESTER</p>
+                    <p id="displaySemester" class="info-value text-white">SEMESTER 5</p>
+                </div>
+                <div class="col-12 mt-2">
+                    <p class="info-label text-white">JURUSAN/PRODI</p>
+                    <p id="displayJurusan" class="info-value text-white">BISNIS DIGITAL</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="card mb-3 shadow-sm">
+            <div class="card-header bg-warning text-dark fw-bold"><i class="fas fa-bullhorn me-2"></i>Pengumuman Kampus</div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    Perubahan Jadwal UTS Ganjil
+                    <span class="badge bg-danger">Baru</span>
+                </li>
+                <li class="list-group-item">Pembukaan Pendaftaran KRS Semester 6</li>
+            </ul>
+        </section>
+
+        <section class="card mb-5 shadow-sm">
+            <div class="card-header bg-success text-white fw-bold"><i class="fas fa-calendar-alt me-2"></i>Jadwal Akademik</div>
+            <div class="card-body small">
+                <p class="mb-1"><strong>Pendaftaran KRS:</strong> 1 - 5 Januari</p>
+                <p class="mb-1"><strong>Pelaksanaan UTS:</strong> 1 - 7 Maret</p>
+                <p class="mb-0"><strong>Pelaksanaan UAS:</strong> 1 - 7 Mei</p>
+            </div>
+        </section>
+
+    </div> 
+    <nav id="quick-nav" class="d-flex justify-content-around text-center">
+        <a href="#" class="nav-btn text-primary">
+            <i class="nav-icon fas fa-id-card"></i>
+            <span>Profil</span>
+        </a>
+        <a href="#" class="nav-btn" data-bs-toggle="modal" data-bs-target="#qrCodeModal">
+            <i class="nav-icon fas fa-qrcode"></i>
+            <span>QR Code</span>
+        </a>
+        <a href="#jadwal" class="nav-btn">
+            <i class="nav-icon fas fa-calendar-alt"></i>
+            <span>Akademik</span>
+        </a>
+        <a href="#" class="nav-btn" data-bs-toggle="modal" data-bs-target="#libraryModal">
+            <i class="nav-icon fas fa-book-reader"></i>
+            <span>Perpus</span>
+        </a>
+        <a href="#" class="nav-btn" data-bs-toggle="modal" data-bs-target="#helpModal">
+            <i class="nav-icon fas fa-comments"></i>
+            <span>Bantuan</span>
+        </a>
+    </nav>
+    
+    <div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="editProfileModalLabel"><i class="fas fa-user-edit me-2"></i>Edit Profil Dasar</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editProfileForm">
+                        <div class="mb-3">
+                            <label for="inputNama" class="form-label">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="inputNama" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputNIM" class="form-label">NIM</label>
+                            <input type="text" class="form-control" id="inputNIM" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputSemester" class="form-label">Semester</label>
+                            <input type="number" class="form-control" id="inputSemester" required min="1" max="14">
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputJurusan" class="form-label">Jurusan/Prodi</label>
+                            <input type="text" class="form-control" id="inputJurusan" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="qrCodeModal" tabindex="-1" aria-labelledby="qrCodeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="qrCodeModalLabel"><i class="fas fa-qrcode me-2"></i>Kode QR Identitas Akademik</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-3">Pindai kode ini untuk akses cepat:</p>
+                    <img id="qrCodeImage" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MahasiswaCard" alt="QR Code Simulasi" class="img-fluid border p-3">
+                    <p class="mt-3 small text-muted">Kode identitas otomatis terbarui.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="libraryModal" tabindex="-1" aria-labelledby="libraryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title" id="libraryModalLabel"><i class="fas fa-book-open me-2"></i>Akses Layanan Kampus</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="lead">Pilih layanan yang ingin diakses:</p>
+                    <a href="#" class="btn btn-outline-primary w-75 mb-2"><i class="fas fa-book me-2"></i>Perpustakaan Digital</a>
+                    <a href="#" class="btn btn-outline-primary w-75 mb-2"><i class="fas fa-graduation-cap me-2"></i>Sistem Akademik (SIAKAD)</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-secondary text-white">
+                    <h5 class="modal-title" id="helpModalLabel"><i class="fas fa-headset me-2"></i>Pusat Bantuan</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="lead">Tim kami siap membantu!</p>
+                    <a href="#" class="btn btn-outline-secondary w-75 mb-2"><i class="fab fa-whatsapp me-2"></i>Hubungi via WhatsApp</a>
+                    <button class="btn btn-secondary w-75"><i class="fas fa-comment-dots me-2"></i>Mulai Live Chat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qy5w+R/9" crossorigin="anonymous"></script>
+
+    <script>
+        // Data Mahasiswa Default
+        let studentData = {
+            nama: "Adinda Rahma Azzahra",
+            nim: "1234567890",
+            semester: 5,
+            jurusan: "Bisnis Digital",
+            profileImageUrl: "https://via.placeholder.com/90/0d6efd/FFFFFF?text=AR" 
+        };
+
+        const LOCAL_STORAGE_KEY = 'myAcademicCardData';
+
+        // --- FUNGSI UTAMA ---
+
+        /**
+         * Memuat data dari LocalStorage, jika ada, atau menggunakan data default.
+         */
+        function loadData() {
+            const storedData = localStorage.getItem(LOCAL_STORAGE_KEY);
+            if (storedData) {
+                // Menggabungkan data tersimpan dengan data default untuk menjaga struktur
+                studentData = { ...studentData, ...JSON.parse(storedData) };
+                console.log("Data berhasil dimuat dari LocalStorage.");
+            }
+        }
+
+        /**
+         * Menyimpan data mahasiswa ke LocalStorage.
+         */
+        function saveData() {
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(studentData));
+            console.log("Data tersimpan di LocalStorage.");
+        }
+
+        /**
+         * Memperbarui tampilan kartu dan QR Code dengan data yang ada.
+         */
+        function updateDisplay() {
+            document.getElementById('displayNama').textContent = studentData.nama.toUpperCase();
+            document.getElementById('displayNIM').textContent = studentData.nim;
+            document.getElementById('displaySemester').textContent = 'SEMESTER ' + studentData.semester;
+            document.getElementById('displayJurusan').textContent = studentData.jurusan.toUpperCase();
+            document.getElementById('profileImage').src = studentData.profileImageUrl;
+
+            // Update data di Modal Edit
+            document.getElementById('inputNama').value = studentData.nama;
+            document.getElementById('inputNIM').value = studentData.nim;
+            document.getElementById('inputSemester').value = studentData.semester;
+            document.getElementById('inputJurusan').value = studentData.jurusan;
+
+            // Update QR Code
+            const qrData = `${studentData.nama}|${studentData.nim}|Smt ${studentData.semester}`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData)}`;
+            document.getElementById('qrCodeImage').src = qrUrl;
+        }
+
+        // --- EVENT HANDLERS ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Muat Data & Update Tampilan Awal
+            loadData();
+            updateDisplay();
+
+            // Event Edit Profil: Buka Modal
+            document.getElementById('editProfileBtn').addEventListener('click', () => {
+                const editModal = new bootstrap.Modal(document.getElementById('editProfileModal'));
+                editModal.show();
+            });
+
+            // Event Form Submit (Simpan Perubahan)
+            document.getElementById('editProfileForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Ambil data dari form
+                studentData.nama = document.getElementById('inputNama').value;
+                studentData.nim = document.getElementById('inputNIM').value;
+                studentData.semester = parseInt(document.getElementById('inputSemester').value);
+                studentData.jurusan = document.getElementById('inputJurusan').value;
+
+                // Simpan & Update Tampilan
+                saveData();
+                updateDisplay();
+
+                // Tutup Modal
+                const editModal = bootstrap.Modal.getInstance(document.getElementById('editProfileModal'));
+                editModal.hide();
+
+                alert('Data profil berhasil diperbarui!');
+            });
+
+            // Event Ubah Foto Profil
+            document.getElementById('profileImage').addEventListener('click', () => {
+                document.getElementById('profileImageUpload').click();
+            });
+
+            document.getElementById('profileImageUpload').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        studentData.profileImageUrl = event.target.result; // Simpan sebagai Data URL
+                        saveData();
+                        updateDisplay();
+                        alert('Foto profil berhasil diunggah!');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
